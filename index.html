@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>e-Disaster Relief Distribution System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<section id="loginPage" class="login-page">
+    <div class="login-left">
+        <div class="login-brand">
+            <div class="brand-icon">R</div>
+            <div>
+                <h2>ReliefConnect</h2>
+                <p>e-Disaster Relief Distribution</p>
+            </div>
+        </div>
+
+        <div class="welcome-text">
+            <span class="tag">DISASTER RESPONSE PLATFORM</span>
+            <h1>Relief starts with the right connection.</h1>
+            <p>
+                A simple platform to connect relief requests, available resources
+                and volunteers during emergency situations.
+            </p>
+        </div>
+
+        <div class="login-steps">
+            <div><span>01</span><p>Register relief needs</p></div>
+            <div><span>02</span><p>Verify and allocate resources</p></div>
+            <div><span>03</span><p>Track delivery and progress</p></div>
+        </div>
+
+        <small class="login-footer">CAP205 · NEXT GEN COMPUTING PROJECT</small>
+    </div>
+
+    <div class="login-right">
+        <div class="login-card">
+            <span class="tag">WELCOME BACK</span>
+            <h2>Sign in to continue</h2>
+            <p class="muted">Enter your demo account details below.</p>
+
+            <form id="loginForm">
+                <label for="loginEmail">Email address</label>
+                <input type="email" id="loginEmail" placeholder="Enter your email" required>
+
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter password" required>
+
+                <button class="main-btn full-btn" type="submit">Sign In →</button>
+                <p id="loginError" class="error-message"></p>
+            </form>
+
+            <div class="demo-box">
+                <h3>Demo login details</h3>
+                <p><b>Coordinator:</b> admin@relief.com</p>
+                <p><b>Request Handler:</b> handler@relief.com</p>
+                <p><b>Volunteer:</b> volunteer@relief.com</p>
+                <p><b>Donor:</b> donor@relief.com</p>
+                <p><b>Password for all:</b> 12345</p>
+                <button type="button" id="fillDemo" class="demo-btn">Fill Coordinator Login</button>
+            </div>
+
+            <p class="login-note">
+                Student demonstration project. Use the sample accounts to explore the system.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- MAIN APPLICATION -->
+<div id="appPage" class="app hidden">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="side-brand">
+            <div class="brand-icon">R</div>
+            <div>
+                <h2>ReliefConnect</h2>
+                <small>Relief Distribution</small>
+            </div>
+        </div>
+
+        <div class="user-box">
+            <div class="user-avatar" id="userAvatar">A</div>
+            <div>
+                <strong id="userName">Coordinator</strong>
+                <small id="userRole">Administrator</small>
+            </div>
+        </div>
+
+        <p class="nav-heading">MAIN MENU</p>
+        <nav id="navigation">
+            <button class="nav-item active" data-page="dashboard">▦ Dashboard</button>
+            <button class="nav-item" data-page="requests">▤ Relief Requests</button>
+            <button class="nav-item" data-page="inventory">▧ Inventory</button>
+            <button class="nav-item" data-page="distribution">⇢ Distribution</button>
+            <button class="nav-item" data-page="volunteers">♙ Volunteers</button>
+            <button class="nav-item" data-page="donations">♡ Donations</button>
+            <button class="nav-item" data-page="reports">▥ Reports</button>
+        </nav>
+
+        <div class="side-bottom">
+            <p>ReliefConnect Demo</p>
+            <button id="logoutBtn" class="logout-btn">↪ Sign Out</button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <button id="menuBtn" class="menu-btn">☰</button>
+            <div>
+                <p class="small-muted">WORKSPACE / <b id="currentPageName">Dashboard</b></p>
+            </div>
+            <div class="top-right">
+                <span id="currentDate"></span>
+                <div class="top-avatar" id="topAvatar">A</div>
+            </div>
+        </header>
+
+        <div class="content-area">
+
+            <!-- DASHBOARD -->
+            <section class="page active" id="dashboardPage">
+                <div class="page-title">
+                    <div>
+                        <span class="tag">OVERVIEW</span>
+                        <h1 id="welcomeHeading">Welcome back!</h1>
+                        <p class="muted">Here is the latest update from relief operations.</p>
+                    </div>
+                    <button class="main-btn role-coordinator role-handler" data-action="new-request">
+                        + New Request
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <p>Pending Requests</p>
+                        <h2 id="pendingCount">0</h2>
+                        <small>Awaiting review</small>
+                    </div>
+                    <div class="stat-card">
+                        <p>Available Stock</p>
+                        <h2 id="stockCount">0</h2>
+                        <small>Total available units</small>
+                    </div>
+                    <div class="stat-card">
+                        <p>Delivered Requests</p>
+                        <h2 id="deliveredCount">0</h2>
+                        <small>Successfully completed</small>
+                    </div>
+                    <div class="stat-card">
+                        <p>Volunteers</p>
+                        <h2 id="volunteerCount">0</h2>
+                        <small>Registered volunteers</small>
+                    </div>
+                </div>
+
+                <div class="dashboard-columns">
+                    <div class="panel">
+                        <div class="panel-title">
+                            <div>
+                                <h3>Recent Relief Requests</h3>
+                                <p>Latest registered requests</p>
+                            </div>
+                            <button class="link-btn" data-open="requests">View all →</button>
+                        </div>
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Location</th>
+                                        <th>Resource</th>
+                                        <th>Priority</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentTable"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-title">
+                            <div>
+                                <h3>Inventory Summary</h3>
+                                <p>Available relief resources</p>
+                            </div>
+                            <button class="link-btn" data-open="inventory">View all →</button>
+                        </div>
+                        <div id="dashboardStock" class="stock-summary"></div>
+                    </div>
+                </div>
+
+                <div class="panel workflow-panel">
+                    <div class="panel-title">
+                        <div>
+                            <h3>How the system works</h3>
+                            <p>Follow the relief distribution process</p>
+                        </div>
+                    </div>
+                    <div class="workflow">
+                        <div><span>01</span><b>Sign In</b><small>Access your role</small></div>
+                        <div><span>02</span><b>Submit</b><small>Register a need</small></div>
+                        <div><span>03</span><b>Verify</b><small>Review request</small></div>
+                        <div><span>04</span><b>Allocate</b><small>Check available stock</small></div>
+                        <div><span>05</span><b>Deliver</b><small>Update delivery</small></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REQUESTS -->
+            <section class="page" id="requestsPage">
+                <div class="page-title">
+                    <div>
+                        <span class="tag">REQUEST MANAGEMENT</span>
+                        <h1>Relief Requests</h1>
+                        <p class="muted">Register, review and track affected-area requirements.</p>
+                    </div>
+                    <button class="main-btn role-coordinator role-handler" data-action="new-request">
+                        + Add Request
+                    </button>
+                </div>
+
+                <div class="panel">
+                    <div class="filter-row">
+                        <input type="search" id="requestSearch" placeholder="Search by ID, location or item">
+                        <select id="requestFilter">
+                            <option value="All">All statuses</option>
+                            <option>Pending</option>
+                            <option>Allocated</option>
+                            <option>Dispatched</option>
+                            <option>Delivered</option>
+                        </select>
+                    </div>
+
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>REQUEST ID</th>
+                                    <th>LOCATION</th>
+                                    <th>DISASTER</th>
+                                    <th>RESOURCE</th>
+                                    <th>QTY</th>
+                                    <th>PRIORITY</th>
+                                    <th>STATUS</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody id="requestsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INVENTORY -->
+            <section class="page" id="inventoryPage">
+                <div class="page-title">
+                    <div>
+                        <span class="tag">RESOURCE MANAGEMENT</span>
+                        <h1>Relief Inventory</h1>
+                        <p class="muted">Check available stock and manage resources.</p>
+                    </div>
+                    <button class="main-btn role-coordinator" data-action="add-stock">+ Add Stock</button>
+                </div>
+
+                <div class="stats-grid two-stats">
+                    <div class="stat-card">
+                        <p>Total Available Units</p>
+                        <h2 id="totalUnits">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <p>Low Stock Items</p>
+                        <h2 id="lowStockCount">0</h2>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-title"><h3>Stock Register</h3></div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>RESOURCE</th>
+                                    <th>CATEGORY</th>
+                                    <th>TOTAL STOCK</th>
+                                    <th>ALLOCATED</th>
+                                    <th>AVAILABLE</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventoryTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DISTRIBUTION -->
+            <section class="page" id="distributionPage">
+                <div class="page-title">
+                    <div>
+                        <span class="tag">DELIVERY OPERATIONS</span>
+                        <h1>Distribution Tracking</h1>
+                        <p class="muted">Monitor allocated resources and delivery progress.</p>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-title"><h3>Distribution Records</h3></div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>REQUEST</th>
+                                    <th>LOCATION</th>
+                                    <th>RESOURCE</th>
+                                    <th>QTY</th>
+                                    <th>VOLUNTEER</th>
+                                    <th>STATUS</th>
+                                    <th>ACTION</th>
+                                </tr>
+                            </thead>
+                            <tbody id="distributionTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VOLUNTEERS -->
+            <section class="page" id="volunteersPage">
+                <div class="page-title">
+                    <div>
+                        <span class="tag">FIELD TEAM</span>
+                        <h1>Volunteers</h1>
+                        <p class="muted">View the people supporting relief distribution.</p>
+                    </div>
+                    <button class="main-btn role-coordinator" data-action="add-volunteer">+ Add Volunteer</button>
+                </div>
+                <div class="panel">
+                    <div class="panel-title"><h3>Volunteer Directory</h3></div>
+                    <div id="volunteerList" class="volunteer-grid"></div>
+                </div>
+            </section>
+
+            <!-- DONATIONS -->
+            <section class="page" id="donationsPage">
+                <div class="page-title">
+                    <div>
+                        <span class="tag">RESOURCE CONTRIBUTIONS</span>
+                        <h1>Donations</h1>
+                        <p class="muted">Register resources offered by donors and providers.</p>
+                    </div>
+                    <button class="main-btn role-coordinator role-donor" data-action="add-donation">
+                        + Register Donation
+                    </button>
+                </div>
+                <div class="panel">
+                    <div class="panel-title"><h3>Donation Register</h3></div>
+                    <div class="table-scroll">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>DONOR</th>
+                                    <th>RESOURCE</th>
+                                    <th>QUANTITY</th>
+                                    <th>DATE</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="donationTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REPORTS -->
+            <section class="page" id="reportsPage">
+                <div class="page-title">
+                    <div>
+                        <span class="tag">OPERATIONS SUMMARY</span>
+                        <h1>Reports</h1>
+                        <p class="muted">Review request and delivery performance.</p>
+                    </div>
+                    <button class="outline-btn role-coordinator" id="downloadReport">↓ Download CSV</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card"><p>Total Requests</p><h2 id="reportTotal">0</h2></div>
+                    <div class="stat-card"><p>Fulfilled</p><h2 id="reportDelivered">0</h2></div>
+                    <div class="stat-card"><p>Pending</p><h2 id="reportPending">0</h2></div>
+                    <div class="stat-card"><p>Fulfilment Rate</p><h2 id="reportRate">0%</h2></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-title"><h3>Request Status Summary</h3></div>
+                    <div id="reportBars"></div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<!-- FORM MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2 id="modalTitle">Form</h2>
+            <button id="closeModal" class="close-btn">×</button>
+        </div>
+        <form id="dataForm">
+            <div id="formFields" class="form-fields"></div>
+            <div class="modal-actions">
+                <button type="button" id="cancelModal" class="outline-btn">Cancel</button>
+                <button type="submit" class="main-btn" id="saveBtn">Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
